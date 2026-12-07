@@ -1,0 +1,24 @@
+def evaluar_colaborador(horas):
+    total = sum(horas)
+    if total > 40:
+        return total, "Sobretiempo"
+    else:
+        return total, "Horario estándar"
+
+
+def main():
+    matriz = [
+        ["Colaborador 1", 8, 9, 8, 9, 8],
+        ["Colaborador 2", 8, 8, 8, 8, 8],
+        ["Colaborador 3", 9, 10, 9, 8, 9],
+        ["Colaborador 4", 7, 8, 7, 8, 7],
+    ]
+
+    for fila in matriz:
+        colaborador = fila[0]
+        total, estado = evaluar_colaborador(fila[1:])
+        print(f"{colaborador}: {total} h - {estado}")
+
+
+if __name__ == "__main__":
+    main()
